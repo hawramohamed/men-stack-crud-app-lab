@@ -1,0 +1,20 @@
+<!-- views/fruits/index.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clothes Index</title>
+  </head>
+  <body>
+    <h1>Clothing</h1>
+    <ul>
+      <% clothes.forEach(clothing => { %>
+        <li><a href="/clothes/<%= clothing._id %>"><%= clothing.name %></a></li>
+      <% }); %>
+    </ul>
+
+    <a href="/clothes/new">Upload clothes</a> 
+  </body>
+</html>

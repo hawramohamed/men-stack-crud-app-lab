@@ -47,12 +47,17 @@ app.post("/clothes", async (req, res) => {
         req.body.isAvailable = false;
     }
     await Clothes.create(req.body);
-    res.redirect("/clothes/new");
+    res.redirect("/clothes");
 });
 
 app.get("/clothes/new", (req, res) => {
     res.render("clothes/new.ejs");
 });
+
+app.get("/clothes/:clothingId", async (req, res) => {
+    const foundClothes = await Clothes.findById(req.params.clothingId);
+    res.render("clothes/show.ejs", { clothes: foundClothes});
+})
 
 //listening
 app.listen(PORT, () => {
