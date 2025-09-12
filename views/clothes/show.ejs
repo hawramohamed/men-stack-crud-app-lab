@@ -3,9 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clothes Show Page</title>
+    <title><%= clothes.name %></title>
   </head>
   <body>
-    <h1>Here Is Your Clothing</h1>
+    <h1><%= clothes.name %></h1>
+    <% if (clothes.isAvailable){ %>
+        <h3>In Stock!</h3>
+    <% } else { %>
+        <h3>Out of Stock!</h3>
+    <% } %>
+
+    <p>Quantity: <%= clothes.stock %></p>
+    <form action="/clothes/<%=clothes._id%>?_method=DELETE" method="POST">
+    <button type="submit">Delete <%= clothes.name %></button>
+    </form><br>
+
+    <a href="/clothes/<%= clothes._id %>/edit">Edit <%= clothes.name %></a>
+
+    <a href="/clothes/">Back to Clothes</a>
+
   </body>
 </html>

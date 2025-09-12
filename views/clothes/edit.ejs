@@ -1,0 +1,26 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Edit <%= clothes.name %></title>
+    </head>
+    <body>
+        <h1>Edit <%= clothes.name %></h1>
+        <form action="/clothes/<%= clothes._id %>?_method=PUT" method="POST">
+            <label for="name">Name: </label>
+            <input type="text" name="name" id="name" value="<%= clothes.name %>" />
+            
+            <label for="isAvailable">Available?</label>
+            <input type="checkbox" name="isAvailable" id="isAvailable" <% if (clothes.isAvailable) {%>checked<%} %> />
+
+            <label for="stock">Stock: </label>
+            <input type="number" name="stock" id="stock" min="0" value="<%= clothes.stock %>" />
+
+            <button type="submit">Update clothing</button>
+        </form>
+
+        <a href="/clothes/">Back to Clothes</a>
+
+    </body>
+    </html>

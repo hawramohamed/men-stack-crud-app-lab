@@ -24,7 +24,7 @@ const Clothes = require('./models/clothes.js');
 
 app.use(express.urlencoded({ extended: false }));
 app.use(methodOverride('_method'));
-//app.use(morgan('dev'));
+app.use(morgan('dev'));
 
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -58,6 +58,35 @@ app.get("/clothes/:clothingId", async (req, res) => {
     const foundClothes = await Clothes.findById(req.params.clothingId);
     res.render("clothes/show.ejs", { clothes: foundClothes});
 })
+
+app.delete("/clothes/:clothingId", async (req, res) => {
+  await Clothes.findByIdAndDelete(req.params.clothingId);
+  res.redirect("/clothes");
+});
+
+
+app.get("/clothes/:clothingId/edit", async (req, res) => {
+  const clothingId = req.params.clothingId;
+  const clothes = await Clothes.findById(clothingId);
+  res.render('clothes/edit.ejs', {clothes});
+});
+
+app.put("/clothes/:clothingId", async (req, res) => {
+  
+  
+  if (req.body.isAvailable === "on") {
+    req.body.isAvailable = true;
+  } else {
+    req.body.isAvailable = false;
+  }
+  
+  const clothingId = req.params.clothingId;
+  
+  await Clothes.findByIdAndUpdate(clothingId, req.body);
+
+  
+  res.redirect(`/clothes/${clothingId}`);
+});
 
 //listening
 app.listen(PORT, () => {
